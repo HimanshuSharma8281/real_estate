@@ -54,7 +54,10 @@ export function Locations() {
               <MapPin size={14} /> Global Presence
             </h2>
             <h3 className="text-4xl md:text-5xl font-display font-light text-white leading-tight">
-              Curated in the World's Most <span className="italic text-white/60">Desirable Destinations</span>
+              Curated in the World&apos;s Most
+              <span className="italic text-white/60">
+                Desirable Destinations
+              </span>
             </h3>
           </motion.div>
         </div>
@@ -68,8 +71,8 @@ export function Locations() {
                 onClick={() => setActiveLocation(loc.id)}
                 className={cn(
                   "text-left p-6 transition-all duration-500 border-l-2 relative overflow-hidden group",
-                  activeLocation === loc.id 
-                    ? "border-brand-gold bg-white/5" 
+                  activeLocation === loc.id
+                    ? "border-brand-gold bg-white/5"
                     : "border-transparent hover:border-white/20 hover:bg-white/5"
                 )}
               >
@@ -105,7 +108,7 @@ export function Locations() {
                   alt={activeData.name}
                   className="w-full h-full object-cover"
                 />
-                
+
                 <div className="absolute inset-0 z-20 flex flex-col justify-end p-10 md:p-16">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}

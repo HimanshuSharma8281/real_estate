@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -32,12 +32,12 @@ const metrics = [
 
 function AnimatedCounter({ value, suffix }: { value: number, suffix: string }) {
   const [count, setCount] = useState(0);
-  
+
   useEffect(() => {
     let start = 0;
     const duration = 2000;
     const increment = value / (duration / 16);
-    
+
     const timer = setInterval(() => {
       start += increment;
       if (start >= value) {
@@ -47,7 +47,7 @@ function AnimatedCounter({ value, suffix }: { value: number, suffix: string }) {
         setCount(start);
       }
     }, 16);
-    
+
     return () => clearInterval(timer);
   }, [value]);
 
@@ -68,7 +68,7 @@ export function Testimonials() {
         {/* Metrics Row */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 mb-32 border-y border-white/5 py-16">
           {metrics.map((metric, idx) => (
-            <motion.div 
+            <motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -89,13 +89,13 @@ export function Testimonials() {
         {/* Testimonials Slider */}
         <div className="max-w-4xl mx-auto text-center relative">
           <Quote className="mx-auto mb-10 text-white/10" size={64} strokeWidth={1} />
-          
+
           <div className="min-h-[200px] flex items-center justify-center">
             {testimonials.map((testimonial, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ 
+                animate={{
                   opacity: activeIndex === idx ? 1 : 0,
                   scale: activeIndex === idx ? 1 : 0.95,
                   pointerEvents: activeIndex === idx ? "auto" : "none",
@@ -105,7 +105,7 @@ export function Testimonials() {
                 className="w-full"
               >
                 <p className="text-2xl md:text-3xl lg:text-4xl font-display font-light text-white leading-relaxed mb-10 text-balance">
-                  "{testimonial.quote}"
+                  &ldquo;{testimonial.quote}&rdquo;
                 </p>
                 <div>
                   <h4 className="text-lg text-white font-light mb-1">{testimonial.author}</h4>
